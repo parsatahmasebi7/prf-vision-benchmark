@@ -142,6 +142,21 @@ sec. 2.6.1, which says all same-stimulus scans were averaged.
 
 ---
 
+## `zenodo21726011`
+
+This repository's own Zenodo archive.
+Concept DOI [10.5281/zenodo.21726011](https://doi.org/10.5281/zenodo.21726011);
+version v1.0.0 has DOI 10.5281/zenodo.21726012.
+
+**Read:** the Zenodo record page for this deposit.
+
+**Used in the README for:** the statement that the concept DOI represents all
+versions and always resolves to the latest one. Zenodo states this on the record
+page under Versions: "This DOI represents all versions, and will always resolve
+to the latest one."
+
+---
+
 ## `vistasoft`
 
 vistasoft / mrVista, Vista Lab, Stanford University, as distributed with

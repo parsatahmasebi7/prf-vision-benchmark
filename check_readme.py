@@ -179,6 +179,10 @@ def check(path):
             continue
         if set(stripped) <= set("-"):
             continue
+        # Badge rows are images linking to the thing they assert; the claim
+        # itself is made in the tagged sentence beneath them.
+        if all(ln.lstrip().startswith("[![") for ln in lines):
+            continue
         if not TAG_RE.search(stripped):
             problems.append(
                 f"untagged paragraph under '{heading}': "

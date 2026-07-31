@@ -1,5 +1,12 @@
 # Benchmarking a from-scratch pRF model against vistasoft
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21726011.svg)](https://doi.org/10.5281/zenodo.21726011)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Archived on Zenodo, which states that this DOI represents all versions and always
+resolves to the latest one **[L: zenodo21726011]**. Licensed MIT
+**[C: LICENSE]**.
+
 ## Sourcing convention
 
 Every claim below carries one of four tags. The only untagged material is the
