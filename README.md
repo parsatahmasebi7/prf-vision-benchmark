@@ -300,8 +300,13 @@ is 0.184, at peak=7 **[M: same file]**.
 
 **[I]** Taking canonical, peak 5–7 and undershoot 0.15–0.5 as the physiologically
 plausible subset — my judgement, not taken from a source — r_ecc spans
-0.984–0.995 and r_sigma spans 0.672–0.800 **[M: same file]**, ranges of 0.011 and
-0.128, a ratio of 11.6 **[M: arithmetic on those values]**.
+0.984–0.995 and r_sigma spans 0.672–0.800 **[M: same file]**. Those are ranges of
+0.0107 and 0.1288, so size agreement moves about **12 times** as far as position
+agreement across the same set of HRFs **[M: computed from the unrounded values in
+that file by audit_numbers.py]**. **[I]** I quote that factor to two significant
+figures because dividing by a range as small as 0.01 makes it sensitive to
+rounding: the same division on values rounded to three decimals gives 11.6, and
+neither figure deserves more precision than "roughly an order of magnitude".
 
 Median sigma across the full family runs from 0.82° to 2.97°, against a reference
 median of 1.23° **[M: same file]**. **[I]** I read that as meaning an absolute pRF
@@ -448,6 +453,9 @@ Every **[I]** marker in the body appears here, in document order.
 25. That reporting the timings to one or two significant figures, and treating
     the structural argument as the durable one, is the honest way to present a
     measurement that varies by tens of percent between runs.
+26. That the size-versus-position sensitivity ratio deserves only two
+    significant figures, because it divides by a range of about 0.01 and so
+    moves between 11.6 and 12.0 depending on how the inputs are rounded.
 
 ## Layout
 
@@ -455,6 +463,7 @@ Every **[I]** marker in the body appears here, in document order.
 README.md                             this file
 SETUP.md                              how to download the data and rerun everything
 check_readme.py                       verifies the source tags in this README resolve
+audit_numbers.py                      recomputes every number quoted in the prose
 requirements.txt                      numpy, scipy, matplotlib, nibabel
 LICENSE                               MIT
 CITATION.cff                          citation metadata, also read by Zenodo

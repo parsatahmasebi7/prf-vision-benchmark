@@ -115,3 +115,15 @@ python check_readme.py
 
 It exits non-zero if anything fails. If it reports missing files under
 `results/`, the corresponding experiment has not been run on this machine yet.
+
+`check_readme.py` only confirms that the tags point somewhere real. To check the
+numbers themselves, recomputing each figure quoted in the prose from the JSON
+files and comparing:
+
+```bash
+python audit_numbers.py
+```
+
+This one found a genuine error during development: a ratio had been computed
+from values already rounded to three decimals, giving 11.6 where the unrounded
+data give 12.0.
