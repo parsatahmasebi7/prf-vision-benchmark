@@ -342,8 +342,16 @@ Three subjects, both hemispheres, run count fixed at 4 in every condition
 | sub-wlsubj006 | L | 2849 | 0.987 | 0.778 | 0.209 |
 | sub-wlsubj006 | R | 2580 | 0.971 | 0.705 | 0.266 |
 
-r_ecc mean 0.956, sd 0.052; r_sigma mean 0.659, sd 0.146; gap mean 0.297,
-sd 0.113, range 0.181–0.474 **[M: multisubject.json]**. r_ecc exceeded r_sigma in
+Each r in the table is a correlation computed **across the V1 vertices within
+that hemisphere** — between 2148 and 3113 of them — not across hemispheres
+**[M: the `vertices` column, multisubject.json]**. The summaries below are the
+mean and standard deviation of those six per-hemisphere correlations
+**[C: experiments/06_multisubject.py — `statistics.mean` and `statistics.stdev`
+over the rows]**.
+
+r_ecc mean 0.956, sd 0.052, range 0.851–0.987; r_sigma mean 0.659, sd 0.146,
+range 0.459–0.795; gap mean 0.297, sd 0.113, range 0.181–0.474
+**[M: multisubject.json]**. r_ecc exceeded r_sigma in
 6 of 6 hemispheres **[M: same file]**. The ratio of the two standard deviations is
 2.8 **[M: 0.146 / 0.052, arithmetic]**. sub-wlsubj004 has the lowest r_ecc of the
 three subjects, 0.851 and 0.967, and the two largest gaps, 0.392 and 0.474
@@ -399,11 +407,27 @@ ruling out HRF specification in general.
 
 ## What I take from this
 
+**[I]** Neither solution here is ground truth. Everything above is agreement
+between two independent implementations fitting the same data; where they
+disagree, nothing in this repository says which one is closer to the truth.
+"Reference" throughout means the solution I compared against, not the correct
+answer.
+
 **[I]** Three things I varied — data quantity, hemisphere, assumed HRF — each
 moved size agreement substantially while position agreement stayed close to
 constant. **[I]** That pattern is consistent with the mechanism Lage-Castellanos
-et al. describe **[L: LC2020]**, but consistency is not
-demonstration: I have not shown the two share a cause.
+et al. describe **[L: LC2020]**, but consistency is not demonstration, and the
+two are not even the same quantity: they measure reliability within and between
+subjects using one pipeline, while I measure agreement between two different
+pipelines **[L: LC2020]**. **[I]** So this reproduces the *direction* they
+report, not their measurement.
+
+**[I]** Four candidate explanations were tested and none accounted for the gap.
+Several remain untested and are the obvious next places to look: parameter
+bounds and any regularisation inside the reference fitter, its coarse-to-fine
+search against my grid-plus-refine, spatial smoothing applied before its fit but
+not mine, and differences in the objective function itself. None of these is
+ruled out here.
 
 **[I]** The one documented pipeline difference — the reference fits its HRF and
 Experiments 03–06 do not **[L: HKB2021pre sec. 2.6]** — was tested directly in
@@ -521,6 +545,13 @@ Every **[I]** marker in the body appears here, in document order.
     not a demonstrated match to the reference's procedure.
 30. That Experiment 07 answers the objection well enough to state in
     Limitations, while leaving a matched implementation untested.
+31. That neither solution is ground truth, so "reference" should be read as
+    "what I compared against" rather than "the correct answer".
+32. That this work reproduces the direction Lage-Castellanos et al. report but
+    not their measurement, since reliability within one pipeline and agreement
+    between two pipelines are different quantities.
+33. Which untested factors are the plausible next candidates for the residual
+    gap. That list is my judgement about where to look, not a set of results.
 
 ## Layout
 
