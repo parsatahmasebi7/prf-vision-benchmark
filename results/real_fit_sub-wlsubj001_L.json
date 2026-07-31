@@ -1,0 +1,18 @@
+{
+  "subject": "sub-wlsubj001",
+  "hemi": "L",
+  "n_runs": 4,
+  "n_V1_vertices": 2912,
+  "n_compared": 2791,
+  "ve_threshold": 0.1,
+  "r_eccentricity_vs_vista": 0.9862305487644434,
+  "r_sigma_vs_vista": 0.7241266167601974,
+  "r_x_vs_vista_x": 0.9921430334638367,
+  "r_y_vs_vista_y": 0.9843393914979555,
+  "median_VE_mine": 0.664232754643776,
+  "median_VE_vista": 0.7477397918701172,
+  "size_vs_ecc_slope_mine": 0.10617091665222785,
+  "size_vs_ecc_intercept_mine": 0.4843598800775383,
+  "size_vs_ecc_slope_vista": 0.1805145031928645,
+  "size_vs_ecc_intercept_vista": 0.3681996596037103
+}

@@ -1,0 +1,29 @@
+{
+  "platform": "Darwin arm64",
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "repeats": 5,
+  "stimulus_shape": [
+    100,
+    100,
+    192
+  ],
+  "n_candidates": 4896,
+  "n_vertices_fitted": 300,
+  "bank_build_seconds_median": 0.4565,
+  "bank_build_seconds_range": [
+    0.4507,
+    0.4853
+  ],
+  "grid_fit_seconds_all_vertices_median": 0.0057,
+  "grid_fit_seconds_all_vertices_range": [
+    0.0053,
+    0.0076
+  ],
+  "naive_seconds_per_vertex_median": 0.1967,
+  "naive_seconds_per_vertex_range": [
+    0.1624,
+    0.2119
+  ],
+  "naive_grid_candidates": 384
+}

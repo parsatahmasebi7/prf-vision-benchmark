@@ -1,0 +1,13 @@
+{
+  "platform": "Darwin arm64",
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "seed": 42,
+  "n_voxels": 40,
+  "noise_sd": 0.5,
+  "r_x0": 0.996,
+  "r_y0": 0.995,
+  "r_sigma": 0.848,
+  "r_eccentricity": 0.978,
+  "median_variance_explained": 0.801
+}

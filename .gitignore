@@ -1,0 +1,36 @@
+# Downloaded data — several GB, publicly available from OpenNeuro instead.
+# Never commit this. See SETUP.md for how to fetch it.
+ds003787/
+ds*/
+data/
+*.nii
+*.nii.gz
+*.mgz
+*.mgh
+*.mat
+
+# Environments
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Scratch
+tmp/
+scratch/
+*.log
+
+# Superseded planning notes, kept locally but not published.
+experiments/02_real_data.md
+experiments/02_real_data_ds001942.md

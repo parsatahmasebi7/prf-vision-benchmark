@@ -1,0 +1,72 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "A from-scratch population receptive field model benchmarked against vistasoft"
+abstract: >-
+  A 2D-Gaussian population receptive field (pRF) model implemented in
+  NumPy/SciPy without a pRF toolbox, benchmarked against the vistasoft pRF
+  solutions distributed with the NYU Retinotopy dataset (OpenNeuro ds003787).
+  Includes controls for data quantity, hemisphere and haemodynamic response
+  function specification, and a script that verifies every claim in the README
+  resolves to the file or source it cites.
+type: software
+authors:
+  - given-names: Parsa
+    family-names: Tahmasebi
+license: MIT
+keywords:
+  - population receptive field
+  - pRF
+  - retinotopy
+  - fMRI
+  - visual cortex
+  - reproducibility
+references:
+  - type: article
+    authors:
+      - family-names: Dumoulin
+        given-names: "Serge O."
+      - family-names: Wandell
+        given-names: "Brian A."
+    title: "Population receptive field estimates in human visual cortex"
+    journal: NeuroImage
+    volume: 39
+    issue: 2
+    start: 647
+    end: 660
+    year: 2008
+    doi: 10.1016/j.neuroimage.2007.09.034
+  - type: article
+    authors:
+      - family-names: Lage-Castellanos
+        given-names: Agustin
+      - family-names: Valente
+        given-names: Giancarlo
+      - family-names: Senden
+        given-names: Mario
+      - family-names: "De Martino"
+        given-names: Federico
+    title: >-
+      Investigating the reliability of population receptive field size
+      estimates using fMRI
+    journal: "Frontiers in Neuroscience"
+    volume: 14
+    start: 825
+    year: 2020
+    doi: 10.3389/fnins.2020.00825
+  - type: data
+    authors:
+      - family-names: Himmelberg
+        given-names: "Marc M."
+      - family-names: Kurzawski
+        given-names: "Jan W."
+      - family-names: Benson
+        given-names: "Noah C."
+      - family-names: Pelli
+        given-names: "Denis G."
+      - family-names: Carrasco
+        given-names: Marisa
+      - family-names: Winawer
+        given-names: Jonathan
+    title: "NYU Retinotopy Dataset"
+    year: 2021
+    doi: 10.18112/openneuro.ds003787.v1.0.1
