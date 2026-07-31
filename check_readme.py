@@ -65,6 +65,7 @@ PRODUCER = {
     "real_fit_": "experiments/03_fit_real.py",
     "runcount_": "experiments/04_runcount_experiment.py",
     "hrf_sensitivity_": "experiments/05_hrf_sensitivity.py",
+    "hrf_fit_": "experiments/07_fit_hrf.py",
     "multisubject.json": "experiments/06_multisubject.py",
 }
 

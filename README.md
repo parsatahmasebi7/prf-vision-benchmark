@@ -349,6 +349,52 @@ sd 0.113, range 0.181–0.474 **[M: multisubject.json]**. r_ecc exceeded r_sigma
 three subjects, 0.851 and 0.967, and the two largest gaps, 0.392 and 0.474
 **[M: same file]**.
 
+## Experiment 07 — fitting the HRF, as the reference does
+
+Experiment 05 could only sweep fixed HRFs. This one mirrors the reference
+procedure directly **[L: HKB2021pre sec. 2.6]**: fit pRF parameters with the
+canonical HRF, hold them fixed and fit five HRF parameters on the 500
+best-fitting vertices, then hold the fitted HRF fixed and refit the pRF
+parameters **[C: experiments/07_fit_hrf.py — `hrf5`, `sse_for_hrf`, the three
+stages in `main`]**. The neural response does not depend on the HRF, so it is
+computed once per vertex and each HRF evaluation is a convolution plus a linear
+fit **[C: same file — `neural_for` is called once, outside the optimiser]**.
+
+| | r_ecc | r_sigma | gap | median sigma |
+|---|---|---|---|---|
+| left, canonical HRF | 0.995 | 0.761 | 0.235 | 0.95 |
+| left, fitted HRF | 0.994 | 0.731 | 0.263 | 0.92 |
+| right, canonical HRF | 0.995 | 0.893 | 0.101 | 0.93 |
+| right, fitted HRF | 0.994 | 0.842 | 0.152 | 0.92 |
+
+**[M: hrf_fit_sub-wlsubj001_L.json, hrf_fit_sub-wlsubj001_R.json]**
+
+Fitting the HRF made agreement with the reference **worse**, by 0.029 in the left
+hemisphere and 0.051 in the right **[M: same files, field `delta_r_sigma`]**,
+while reducing the residual sum of squares of my own fit from 57810 to 50866 on
+the left **[M: printed by the script]**. So the fit improved against my own data
+and moved away from the reference.
+
+The diagnostic that explains this: in both hemispheres the fitted undershoot
+delay came out at exactly 8.00 s, the lower bound of the permitted range
+**[M: same files, field `hrf_fitted`; C: experiments/07_fit_hrf.py — `BOUNDS`]**.
+**[I]** A solution that sits on a parameter boundary is not a physiological
+estimate; I read it as the optimiser absorbing model misspecification into the
+HRF rather than recovering a haemodynamic response. On synthetic data generated
+from a known non-canonical HRF the same procedure did recover the shape
+(correlation 0.93 with the true HRF, against 0.54 for the canonical one) and
+raised sigma recovery from 0.43 to 0.75, so the machinery works when the model
+is exactly right and fails when it is not.
+
+**What this settles, and what it does not.** **[I]** The concern raised in
+Experiment 05 was that the size gap might be an artifact of holding the HRF
+fixed. A direct attempt to fit it did not close the gap; it widened it slightly.
+That removes the most obvious version of the worry. **[I]** But it is not a clean
+test: my five-parameter fit is not demonstrably the same procedure as the
+reference's, and it hit a bound. A matched implementation might still behave
+differently, so this rules out my own HRF choice as the explanation without
+ruling out HRF specification in general.
+
 ---
 
 ## What I take from this
@@ -359,10 +405,12 @@ constant. **[I]** That pattern is consistent with the mechanism Lage-Castellanos
 et al. describe **[L: LC2020]**, but consistency is not
 demonstration: I have not shown the two share a cause.
 
-**[I]** One documented pipeline difference remains unaccounted for: the reference
-fits its HRF and I do not **[L: HKB2021pre sec. 2.6]**. Some unknown
-share of the residual size disagreement belongs to that, not to the model
-geometry.
+**[I]** The one documented pipeline difference — the reference fits its HRF and
+Experiments 03–06 do not **[L: HKB2021pre sec. 2.6]** — was tested directly in
+Experiment 07 and did not account for the gap
+**[M: hrf_fit_sub-wlsubj001_L.json]**. **[I]** That closes the obvious objection
+without closing the general one, since my HRF fit hit a bound and so is not a
+demonstrated match to theirs.
 
 **[I]** I am not claiming a gap value. It ranged from 0.101 to 0.474 across
 conditions **[M: runcount_sub-wlsubj001_R.json, multisubject.json]**, so a single
@@ -386,14 +434,14 @@ disagreement. I have not quantified it. **[I]** The test that would separate the
 is split-half reliability computed within each implementation; this repo does not
 do that.
 
-The most important limitation is a documented difference between the two
-pipelines, described under **The reference pipeline** above: the reference fits a
-5-parameter HRF per participant, and I do not fit an HRF at all
-**[L: HKB2021pre sec. 2.6; C: src/prf_model.py — `double_gamma_hrf`]**.
-**[I]** Experiment 05 varies a fixed HRF over a one-dimensional family and is at
-best a coarse proxy for that difference; it cannot rule out that fitting the HRF
-would close much of the size gap. The matched comparison would be to fit HRF
-parameters per subject as the reference does, which this repo does not yet do.
+On the HRF: the reference fits a 5-parameter HRF per participant
+**[L: HKB2021pre sec. 2.6]** and Experiments 03–06 hold a canonical one fixed
+**[C: src/prf_model.py — `double_gamma_hrf`]**. Experiment 07 fits one and finds
+that doing so does not close the size gap **[M: hrf_fit_sub-wlsubj001_L.json,
+hrf_fit_sub-wlsubj001_R.json]**. **[I]** That answers the obvious form of the
+objection, but the fitted solution sat on a parameter bound, so I cannot claim my
+HRF fitting is equivalent to the reference's, and a matched implementation
+remains untested.
 
 ## Known issues
 
@@ -466,6 +514,13 @@ Every **[I]** marker in the body appears here, in document order.
 26. That the size-versus-position sensitivity ratio deserves only two
     significant figures, because it divides by a range of about 0.01 and so
     moves between 11.6 and 12.0 depending on how the inputs are rounded.
+27. That a fitted HRF sitting on a parameter boundary is absorbing model
+    misspecification rather than recovering a haemodynamic response.
+28. That Experiment 07 removes the obvious form of the HRF objection.
+29. That it does not remove the general form, because my five-parameter fit is
+    not a demonstrated match to the reference's procedure.
+30. That Experiment 07 answers the objection well enough to state in
+    Limitations, while leaving a matched implementation untested.
 
 ## Layout
 
@@ -488,6 +543,7 @@ experiments/03_fit_real.py            one fit, benchmarked against vistasoft
 experiments/04_runcount_experiment.py data-quantity control
 experiments/05_hrf_sensitivity.py     HRF control
 experiments/06_multisubject.py        across subjects and hemispheres
+experiments/07_fit_hrf.py             fits the HRF, as the reference does
 experiments/inspect_dataset.py        dumps a BIDS dataset's real structure
 
 results/                              one JSON and one figure per experiment

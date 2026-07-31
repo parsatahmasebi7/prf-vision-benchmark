@@ -1,0 +1,41 @@
+{
+  "subject": "sub-wlsubj001",
+  "hemi": "R",
+  "n_runs": 11,
+  "hrf_canonical": [
+    6.0,
+    1.0,
+    16.0,
+    1.0,
+    0.35
+  ],
+  "hrf_fitted": [
+    5.927382827896771,
+    0.9866535454824924,
+    8.0,
+    2.3078367213001174,
+    0.36463823243759974
+  ],
+  "hrf_fit_converged": true,
+  "n_vertices_used_for_hrf": 500,
+  "before": {
+    "n": 3133,
+    "r_ecc": 0.9947316221451182,
+    "r_sigma": 0.8933991053391953,
+    "median_VE": 0.7401290272424698,
+    "median_sigma_mine": 0.9345361057025273,
+    "median_sigma_ref": 1.1327619552612305
+  },
+  "after": {
+    "n": 3132,
+    "r_ecc": 0.9943320589276957,
+    "r_sigma": 0.8420017489638735,
+    "median_VE": 0.7535151454679144,
+    "median_sigma_mine": 0.9246701198892977,
+    "median_sigma_ref": 1.132697880268097
+  },
+  "delta_r_sigma": -0.0514,
+  "delta_r_ecc": -0.0004,
+  "gap_before": 0.1013,
+  "gap_after": 0.1523
+}
