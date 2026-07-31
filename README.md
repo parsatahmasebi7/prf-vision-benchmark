@@ -9,8 +9,11 @@ the reference list, all of which are checkable directly against the repository.
 - **[M: file]** — a measurement I made. The file named is the output it was
   written to, under `results/`. Re-run the script that produced it and the same
   value comes back.
-- **[L: source]** — a claim from the literature or from dataset documentation,
-  with a DOI or the exact file it was read from.
+- **[L: key]** — a claim from the literature or from dataset documentation. The
+  key refers to an entry in `SOURCES.md`, which records the DOI, exactly which
+  parts of that source I read, what is claimed from it, and what is deliberately
+  not claimed from it. `check_readme.py` fails if a tag names a key that is not
+  in `SOURCES.md`, or if a key is listed there that no tag uses.
 - **[C: file]** — a claim about what my own code does. The file named contains it.
 - **[I]** — inference, judgement, or a statement of my own reasoning. Not a
   measurement and not from a source. Every one is repeated in
@@ -19,7 +22,9 @@ the reference list, all of which are checkable directly against the repository.
 ---
 
 I wrote a population receptive field (pRF) model in numpy and scipy with no pRF
-toolbox anywhere in it **[C: the only third-party imports in `src/` are numpy,
+toolbox anywhere in it — in particular not vistasoft, which is the reference I
+compare against and which I have never read the source of **[L: vistasoft]**
+**[C: the only third-party imports in `src/` are numpy,
 `scipy.optimize.least_squares` and `scipy.stats.gamma`; the experiment scripts
 additionally use nibabel to read `.mgz`/`.nii.gz`, `scipy.io.loadmat` to read the
 stimulus apertures, and matplotlib to draw figures — none of these fit pRFs]**,
@@ -31,7 +36,7 @@ against them]**. That dataset's README describes
 subject on the fsnative surface, as `eccen.mgz`, `sigma.mgz`, `angle.mgz`,
 `angle_adj.mgz`, `vexpl.mgz`, `x.mgz` and `y.mgz`, and describes
 `derivatives/ROIs` as holding V1, V2, V3 and hV4 ROIs drawn on the fsnative
-surface **[L: ds003787 README, downloaded with the dataset]**.
+surface **[L: ds003787]**.
 
 Across 6 hemispheres from 3 subjects, agreement with that reference was higher
 for pRF position than for pRF size in every hemisphere **[M: multisubject.json]**.
@@ -41,7 +46,7 @@ an artifact of my own setup **[C: experiments/04_runcount_experiment.py,
 it **[M: runcount_sub-wlsubj001_L.json, runcount_sub-wlsubj001_R.json]**, and it
 appeared in all six hemispheres **[M: multisubject.json]**. The HRF control is
 only a partial test: the reference fits its HRF and I do not, and Experiment 05
-sweeps fixed HRFs rather than fitting one **[L: Himmelberg et al. 2021, sec. 2.6 of the bioRxiv v4 preprint;
+sweeps fixed HRFs rather than fitting one **[L: HKB2021pre sec. 2.6;
 C: src/prf_model.py — `double_gamma_hrf`]**. **[I]** So the HRF remains a live
 alternative explanation for part of the gap; see Limitations.
 
@@ -57,7 +62,7 @@ predicted  = beta * conv(neural, HRF) + baseline
 Dumoulin & Wandell (2008) introduced this approach, computing a pRF model from
 responses to a wide range of stimuli and reporting quantitative pRF size
 estimates in medial, lateral and ventral occipital regions of human visual cortex
-**[L: DOI 10.1016/j.neuroimage.2007.09.034]**.
+**[L: DW2008]**.
 
 Per vertex, `(x0, y0, sigma)` are estimated by grid search followed by bounded
 nonlinear refinement with `scipy.optimize.least_squares`, and `(beta, baseline)`
@@ -95,26 +100,23 @@ your own machine's numbers **[C: experiments/00_benchmark_fitter.py]**.
 ## The data
 
 NYU Retinotopy Dataset, OpenNeuro `ds003787`, licence CC0, DOI
-10.18112/openneuro.ds003787.v1.0.1 **[L: dataset_description.json, downloaded
-with the dataset]**. Its README describes raw and fMRIPrep-preprocessed
+10.18112/openneuro.ds003787.v1.0.1 **[L: ds003787]**. Its README describes raw and fMRIPrep-preprocessed
 functional data on the fsnative and fsaverage surfaces, FreeSurfer output,
 vistasoft pRF output, V1–hV4 ROIs and Bayesian-inferred retinotopic maps
-**[L: ds003787 README]**.
+**[L: ds003787]**.
 
-Stimulus and acquisition parameters come from the accompanying paper, not from
-assumption. Himmelberg, Kurzawski, Benson, Pelli, Carrasco & Winawer state that
+Stimulus and acquisition parameters come from the accompanying paper, published as
+Himmelberg et al. (2021), NeuroImage 244:118609 **[L: HKB2021]**, rather than from
+assumption. I read them in the version 4 preprint, so every section number quoted
+below refers to that version **[L: HKB2021pre]**. The authors state that
 the stimulus image pattern was windowed within a circular aperture of 12.4°
 radius and revealed through a bar aperture sweeping the screen in 24 equal steps,
 once per second, synchronised to MR acquisition at TR 1 s; that the bar aperture
 was 3.1° wide, one eighth of the 24.8° full stimulus extent; and that the bar
-swept in 8 directions **[L: Himmelberg et al. 2021, *Cross-dataset reproducibility
-of human retinotopic maps*, NeuroImage 244:118609, DOI
-10.1016/j.neuroimage.2021.118609; this passage and all section numbers cited in
-this README were read in the bioRxiv v4 preprint, DOI 10.1101/2021.04.12.439348,
-so section numbering may differ from the published version]**.
+swept in 8 directions **[L: HKB2021pre sec. 2.3]**.
 
 On field strength: the paper describes the two datasets it compares as differing
-in field strength, 3T versus 7T **[L: same source]**, and the session identifiers
+in field strength, 3T versus 7T **[L: HKB2021pre]**, and the session identifiers
 in this dataset are `ses-nyu3t01` **[M: directory listing on disk]**. **[I]** I
 read those together as meaning the NYU data are 3T; I did not find a single
 sentence stating it outright in the passages I read.
@@ -140,15 +142,15 @@ aperture]**. A full check across all runs would be one line and is not done.
 
 **[I]** Knowing what the reference actually did matters for reading every
 comparison below, so these are its documented properties. All are from the paper
-**[L: Himmelberg et al. 2021, bioRxiv v4 preprint, DOI 10.1101/2021.04.12.439348; section numbers below refer to that version]**, with
+**[L: HKB2021pre]**, with
 the section given per item.
 
 - Between 4 and 12 functional EPI runs were acquired per participant
-  **[L: same source, MRI acquisition section]**.
+  **[L: HKB2021pre, MRI acquisition section]**.
 - For each participant, the time-series across all preprocessed scans with the
   same stimulus were averaged into a participant-averaged time-series, which was
   then converted to BOLD percent signal change before fitting
-  **[L: same source, sec. 2.6.1]**. *(My pipeline converts each run to percent
+  **[L: HKB2021pre sec. 2.6.1]**. *(My pipeline converts each run to percent
   signal change and detrends it, then averages the runs — the same two operations
   but in the opposite order **[C: experiments/03_fit_real.py — `percent_signal_change`
   and `detrend_linear` are applied per run inside the loop, then the runs are
@@ -158,24 +160,23 @@ the section given per item.
   have not verified that on these data.)*
 - The pRF is a circular 2D Gaussian parameterised by `x`, `y`, `σ`, multiplied
   pointwise by the stimulus aperture and convolved with an HRF, following
-  Dumoulin & Wandell (2008) **[L: same source, sec. 2.6, citing DOI
-  10.1016/j.neuroimage.2007.09.034]**.
+  Dumoulin & Wandell (2008) **[L: HKB2021pre sec. 2.6, citing DW2008]**.
 - **The HRF is parameterised by 5 values describing a difference of two gamma
   functions, and it is fitted, not fixed.** It is assumed constant across
   vertices within a participant but differs between participants
-  **[L: same source, sec. 2.6]**.
+  **[L: HKB2021pre sec. 2.6]**.
 - Fitting is multi-stage coarse-to-fine: data decimated by two for a brute-force
   grid search, a second-stage search on the full time-series, then pRF parameters
   held fixed while HRF parameters are fitted, then HRF held fixed while pRF
-  parameters are refitted **[L: same source, sec. 2.6]**.
+  parameters are refitted **[L: HKB2021pre sec. 2.6]**.
 - Implemented via the `prf-analyze-vista` Docker container
   (github.com/vistalab/prfmodel; Lerma-Usabiaga et al., 2020)
-  **[L: same source, sec. 2.6]**.
+  **[L: HKB2021pre sec. 2.6]**.
 
 Two differences from my implementation follow. The reference fits the HRF per
-participant **[L: same source, sec. 2.6]** while I hold a canonical double-gamma
+participant **[L: HKB2021pre sec. 2.6]** while I hold a canonical double-gamma
 fixed **[C: src/prf_model.py — `double_gamma_hrf`]**, and the reference refits pRF
-parameters after the HRF fit **[L: same source, sec. 2.6]** whereas my fitter has
+parameters after the HRF fit **[L: HKB2021pre sec. 2.6]** whereas my fitter has
 no such stage **[C: src/prf_fast.py — `grid_fit` then `refine_vertices`, both with
 the HRF held constant]**. **[I]** Both are revisited in Experiment 05 and in
 Limitations.
@@ -206,7 +207,7 @@ the pRF mean has been proven highly reliable while the estimate of pRF size has
 been shown not to be consistent within or between subjects, and attribute this to
 an inherent property of the Gaussian pRF model: goodness of fit is less sensitive
 to variations in pRF size than to variations in the pRF mean
-**[L: DOI 10.3389/fnins.2020.00825]**.
+**[L: LC2020]**.
 
 ## Experiment 03 — first fit to real data
 
@@ -229,8 +230,7 @@ my fit, 0.181 for vistasoft **[M: same file]**.
 
 Himmelberg et al. describe the expected retinotopic organisation in these maps as
 including pRF sizes that increase with eccentricity while scaling to be larger in
-higher-order areas **[L: Himmelberg et al. 2021, bioRxiv v4 preprint,
-DOI 10.1101/2021.04.12.439348]**. **[I]** I treated the sign of that slope as the
+higher-order areas **[L: HKB2021pre, results text]**. **[I]** I treated the sign of that slope as the
 pass/fail check on my pipeline before looking at anything else.
 
 ## Experiment 04 — control: data quantity
@@ -240,7 +240,7 @@ download; `runs available: 12` printed by experiments/04_runcount_experiment.py]
 and Experiment 03 had run before the rest were downloaded, so it used four
 **[M: `n_runs` field in real_fit_sub-wlsubj001_L.json]**.
 The reference averaged the time-series across all preprocessed scans with the
-same stimulus **[L: Himmelberg et al. 2021, sec. 2.6.1 of the bioRxiv v4 preprint, DOI 10.1101/2021.04.12.439348]**, so the 12-run row below
+same stimulus **[L: HKB2021pre sec. 2.6.1]**, so the 12-run row below
 is the run-matched comparison for the left hemisphere and the 11-run right
 hemisphere result is run-matched for that hemisphere. **[I]** Using less data than
 the reference is an obvious way to manufacture a size gap, so it had to be ruled
@@ -277,7 +277,7 @@ hemispheres of one subject **[M: 0.235 / 0.101, arithmetic]**.
 ## Experiment 05 — control: the HRF
 
 The reference fits a 5-parameter HRF per participant
-**[L: Himmelberg et al. 2021, sec. 2.6 of the bioRxiv v4 preprint]**; I hold one fixed
+**[L: HKB2021pre sec. 2.6]**; I hold one fixed
 **[C: src/prf_model.py — `double_gamma_hrf`]**. **[I]** That difference is real,
 so the question this experiment asks is how much of the size gap a fixed-HRF
 choice can account for. All 12 left-hemisphere runs **[M: `V1 vertices: 2912
@@ -316,7 +316,7 @@ shown this formally.
 
 **[I]** What this experiment does *not* establish: sweeping one parameter of a
 fixed HRF is not the same as fitting five of them to the data, which is what the
-reference does **[L: Himmelberg et al. 2021, sec. 2.6 of the bioRxiv v4 preprint]**. So "no HRF in my family
+reference does **[L: HKB2021pre sec. 2.6]**. So "no HRF in my family
 closed the gap" is weaker than "HRF choice does not explain the gap", and I only
 claim the former. Fitting the HRF per subject is the obvious next experiment and
 is not done here.
@@ -349,11 +349,11 @@ three subjects, 0.851 and 0.967, and the two largest gaps, 0.392 and 0.474
 **[I]** Three things I varied — data quantity, hemisphere, assumed HRF — each
 moved size agreement substantially while position agreement stayed close to
 constant. **[I]** That pattern is consistent with the mechanism Lage-Castellanos
-et al. describe **[L: DOI 10.3389/fnins.2020.00825]**, but consistency is not
+et al. describe **[L: LC2020]**, but consistency is not
 demonstration: I have not shown the two share a cause.
 
 **[I]** One documented pipeline difference remains unaccounted for: the reference
-fits its HRF and I do not **[L: Himmelberg et al. 2021, sec. 2.6 of the bioRxiv v4 preprint]**. Some unknown
+fits its HRF and I do not **[L: HKB2021pre sec. 2.6]**. Some unknown
 share of the residual size disagreement belongs to that, not to the model
 geometry.
 
@@ -368,7 +368,7 @@ Three subjects **[M: multisubject.json]**, one dataset — `ds003787` is the
 **[C: experiments/03_fit_real.py, 04_runcount_experiment.py,
 05_hrf_sensitivity.py, 06_multisubject.py; 00 and 01 read no dataset at all]** —
 one reference
-implementation **[L: ds003787 README]**, and V1 only: every experiment restricts
+implementation **[L: ds003787]**, and V1 only: every experiment restricts
 to vertices labelled 1 in the shipped ROI file **[C: `np.round(roi) == 1` in
 experiments/03_fit_real.py, 04_runcount_experiment.py, 05_hrf_sensitivity.py,
 06_multisubject.py]**.
@@ -382,7 +382,7 @@ do that.
 The most important limitation is a documented difference between the two
 pipelines, described under **The reference pipeline** above: the reference fits a
 5-parameter HRF per participant, and I do not fit an HRF at all
-**[L: Himmelberg et al. 2021, sec. 2.6 of the bioRxiv v4 preprint; C: src/prf_model.py — `double_gamma_hrf`]**.
+**[L: HKB2021pre sec. 2.6; C: src/prf_model.py — `double_gamma_hrf`]**.
 **[I]** Experiment 05 varies a fixed HRF over a one-dimensional family and is at
 best a coarse proxy for that difference; it cannot rule out that fitting the HRF
 would close much of the size gap. The matched comparison would be to fit HRF
@@ -521,6 +521,6 @@ hemispheres about 2.8 GB **[M: arithmetic]**.
 - NYU Retinotopy Dataset, OpenNeuro `ds003787`, CC0.
   [DOI 10.18112/openneuro.ds003787.v1.0.1](https://doi.org/10.18112/openneuro.ds003787.v1.0.1)
 - vistasoft / mrVista, as distributed with `ds003787` under
-  `derivatives/prfanalyze-vista` **[L: ds003787 README]**, run via the
+  `derivatives/prfanalyze-vista` **[L: ds003787]**, run via the
   `prf-analyze-vista` Docker container of Lerma-Usabiaga et al. (2020)
-  **[L: Himmelberg et al. 2021, sec. 2.6 of the bioRxiv v4 preprint, citing github.com/vistalab/prfmodel]**.
+  **[L: HKB2021pre sec. 2.6]**.

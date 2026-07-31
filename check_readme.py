@@ -137,6 +137,29 @@ def check(path):
                     if sym not in content:
                         problems.append(f"[C] {got} does not contain `{sym}`")
 
+    # ---- 3b: [L] keys must be declared in SOURCES.md, and all must be used --
+    src_path = os.path.join(ROOT, "SOURCES.md")
+    if not os.path.exists(src_path):
+        problems.append("SOURCES.md is missing; [L] tags cannot be checked")
+    else:
+        declared = set(re.findall(r"^##\s+`([^`]+)`", load(src_path), re.M))
+        used = set()
+        for m in TAG_RE.finditer(text):
+            if (m.group(1) or "") != "L":
+                continue
+            body = (m.group(2) or "").strip()
+            if body == "key":                     # the convention's own example
+                continue
+            key = re.split(r"[ ,;]", body, 1)[0].strip()
+            used.add(key)
+            if key not in declared:
+                problems.append(
+                    f"[L] cites '{key}', which is not an entry in SOURCES.md")
+        notes.append(f"source keys declared: {len(declared)}, used: {len(used)}")
+        for key in sorted(declared - used):
+            problems.append(
+                f"SOURCES.md declares '{key}' but no [L] tag cites it")
+
     # ---- 4: untagged prose -------------------------------------------------
     heading, in_code = "", False
     for block in text.split("\n\n"):
