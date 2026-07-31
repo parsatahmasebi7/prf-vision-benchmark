@@ -41,7 +41,7 @@ an artifact of my own setup **[C: experiments/04_runcount_experiment.py,
 it **[M: runcount_sub-wlsubj001_L.json, runcount_sub-wlsubj001_R.json]**, and it
 appeared in all six hemispheres **[M: multisubject.json]**. The HRF control is
 only a partial test: the reference fits its HRF and I do not, and Experiment 05
-sweeps fixed HRFs rather than fitting one **[L: NeuroImage 244:118609, sec. 2.6;
+sweeps fixed HRFs rather than fitting one **[L: Himmelberg et al. 2021, sec. 2.6 of the bioRxiv v4 preprint;
 C: src/prf_model.py — `double_gamma_hrf`]**. **[I]** So the HRF remains a live
 alternative explanation for part of the gap; see Limitations.
 
@@ -107,10 +107,11 @@ the stimulus image pattern was windowed within a circular aperture of 12.4°
 radius and revealed through a bar aperture sweeping the screen in 24 equal steps,
 once per second, synchronised to MR acquisition at TR 1 s; that the bar aperture
 was 3.1° wide, one eighth of the 24.8° full stimulus extent; and that the bar
-swept in 8 directions **[L: Cross-dataset reproducibility of human retinotopic
-maps, NeuroImage 244:118609, 2021; passage read in the bioRxiv full text, DOI
-10.1101/2021.04.12.439348, version 4 — section numbering may differ from the
-published version]**.
+swept in 8 directions **[L: Himmelberg et al. 2021, *Cross-dataset reproducibility
+of human retinotopic maps*, NeuroImage 244:118609, DOI
+10.1016/j.neuroimage.2021.118609; this passage and all section numbers cited in
+this README were read in the bioRxiv v4 preprint, DOI 10.1101/2021.04.12.439348,
+so section numbering may differ from the published version]**.
 
 On field strength: the paper describes the two datasets it compares as differing
 in field strength, 3T versus 7T **[L: same source]**, and the session identifiers
@@ -139,7 +140,7 @@ aperture]**. A full check across all runs would be one line and is not done.
 
 **[I]** Knowing what the reference actually did matters for reading every
 comparison below, so these are its documented properties. All are from the paper
-**[L: NeuroImage 244:118609; read in bioRxiv 10.1101/2021.04.12.439348v4]**, with
+**[L: Himmelberg et al. 2021, bioRxiv v4 preprint, DOI 10.1101/2021.04.12.439348; section numbers below refer to that version]**, with
 the section given per item.
 
 - Between 4 and 12 functional EPI runs were acquired per participant
@@ -228,8 +229,8 @@ my fit, 0.181 for vistasoft **[M: same file]**.
 
 Himmelberg et al. describe the expected retinotopic organisation in these maps as
 including pRF sizes that increase with eccentricity while scaling to be larger in
-higher-order areas **[L: NeuroImage 244:118609; passage read in bioRxiv
-10.1101/2021.04.12.439348v4]**. **[I]** I treated the sign of that slope as the
+higher-order areas **[L: Himmelberg et al. 2021, bioRxiv v4 preprint,
+DOI 10.1101/2021.04.12.439348]**. **[I]** I treated the sign of that slope as the
 pass/fail check on my pipeline before looking at anything else.
 
 ## Experiment 04 — control: data quantity
@@ -239,7 +240,7 @@ download; `runs available: 12` printed by experiments/04_runcount_experiment.py]
 and Experiment 03 had run before the rest were downloaded, so it used four
 **[M: `n_runs` field in real_fit_sub-wlsubj001_L.json]**.
 The reference averaged the time-series across all preprocessed scans with the
-same stimulus **[L: NeuroImage 244:118609, sec. 2.6.1]**, so the 12-run row below
+same stimulus **[L: Himmelberg et al. 2021, sec. 2.6.1 of the bioRxiv v4 preprint, DOI 10.1101/2021.04.12.439348]**, so the 12-run row below
 is the run-matched comparison for the left hemisphere and the 11-run right
 hemisphere result is run-matched for that hemisphere. **[I]** Using less data than
 the reference is an obvious way to manufacture a size gap, so it had to be ruled
@@ -276,7 +277,7 @@ hemispheres of one subject **[M: 0.235 / 0.101, arithmetic]**.
 ## Experiment 05 — control: the HRF
 
 The reference fits a 5-parameter HRF per participant
-**[L: NeuroImage 244:118609, sec. 2.6]**; I hold one fixed
+**[L: Himmelberg et al. 2021, sec. 2.6 of the bioRxiv v4 preprint]**; I hold one fixed
 **[C: src/prf_model.py — `double_gamma_hrf`]**. **[I]** That difference is real,
 so the question this experiment asks is how much of the size gap a fixed-HRF
 choice can account for. All 12 left-hemisphere runs **[M: `V1 vertices: 2912
@@ -315,7 +316,7 @@ shown this formally.
 
 **[I]** What this experiment does *not* establish: sweeping one parameter of a
 fixed HRF is not the same as fitting five of them to the data, which is what the
-reference does **[L: NeuroImage 244:118609, sec. 2.6]**. So "no HRF in my family
+reference does **[L: Himmelberg et al. 2021, sec. 2.6 of the bioRxiv v4 preprint]**. So "no HRF in my family
 closed the gap" is weaker than "HRF choice does not explain the gap", and I only
 claim the former. Fitting the HRF per subject is the obvious next experiment and
 is not done here.
@@ -352,7 +353,7 @@ et al. describe **[L: DOI 10.3389/fnins.2020.00825]**, but consistency is not
 demonstration: I have not shown the two share a cause.
 
 **[I]** One documented pipeline difference remains unaccounted for: the reference
-fits its HRF and I do not **[L: NeuroImage 244:118609, sec. 2.6]**. Some unknown
+fits its HRF and I do not **[L: Himmelberg et al. 2021, sec. 2.6 of the bioRxiv v4 preprint]**. Some unknown
 share of the residual size disagreement belongs to that, not to the model
 geometry.
 
@@ -381,7 +382,7 @@ do that.
 The most important limitation is a documented difference between the two
 pipelines, described under **The reference pipeline** above: the reference fits a
 5-parameter HRF per participant, and I do not fit an HRF at all
-**[L: NeuroImage 244:118609, sec. 2.6; C: src/prf_model.py — `double_gamma_hrf`]**.
+**[L: Himmelberg et al. 2021, sec. 2.6 of the bioRxiv v4 preprint; C: src/prf_model.py — `double_gamma_hrf`]**.
 **[I]** Experiment 05 varies a fixed HRF over a one-dimensional family and is at
 best a coarse proxy for that difference; it cannot rule out that fitting the HRF
 would close much of the size gap. The matched comparison would be to fit HRF
@@ -401,7 +402,9 @@ Vertices whose mean signal is zero or non-finite are excluded from every fit and
 correlation rather than zero-filled **[C: `clean_run` in
 experiments/04_runcount_experiment.py, 05_hrf_sensitivity.py,
 06_multisubject.py]**. An earlier version used `numpy.nan_to_num`, which maps
-infinities to approximately 1e308 **[L: numpy documentation for `nan_to_num`]**.
+positive infinity to 1.7976931348623157e+308, the largest representable float64
+**[M: `np.nan_to_num(np.array([np.inf]))` returns exactly
+`np.finfo(np.float64).max`, checked on numpy 2.2.6]**.
 **[I]** That was a bug in my code, not a property of the data, and this is the fix.
 
 ---
@@ -510,11 +513,14 @@ hemispheres about 2.8 GB **[M: arithmetic]**.
   [DOI 10.3389/fnins.2020.00825](https://doi.org/10.3389/fnins.2020.00825)
 - Himmelberg, M.M., Kurzawski, J.W., Benson, N.C., Pelli, D.G., Carrasco, M. &
   Winawer, J. (2021). Cross-dataset reproducibility of human retinotopic maps.
-  *NeuroImage* 244, article 118609. Stimulus description read in the preprint:
-  [DOI 10.1101/2021.04.12.439348](https://doi.org/10.1101/2021.04.12.439348)
+  *NeuroImage* 244, article 118609.
+  [DOI 10.1016/j.neuroimage.2021.118609](https://doi.org/10.1016/j.neuroimage.2021.118609).
+  Every passage and section number cited above was read in the version 4 preprint,
+  [DOI 10.1101/2021.04.12.439348](https://doi.org/10.1101/2021.04.12.439348),
+  not in the published article.
 - NYU Retinotopy Dataset, OpenNeuro `ds003787`, CC0.
   [DOI 10.18112/openneuro.ds003787.v1.0.1](https://doi.org/10.18112/openneuro.ds003787.v1.0.1)
 - vistasoft / mrVista, as distributed with `ds003787` under
   `derivatives/prfanalyze-vista` **[L: ds003787 README]**, run via the
   `prf-analyze-vista` Docker container of Lerma-Usabiaga et al. (2020)
-  **[L: NeuroImage 244:118609, sec. 2.6, citing github.com/vistalab/prfmodel]**.
+  **[L: Himmelberg et al. 2021, sec. 2.6 of the bioRxiv v4 preprint, citing github.com/vistalab/prfmodel]**.

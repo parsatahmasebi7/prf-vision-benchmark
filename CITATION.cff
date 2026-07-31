@@ -53,6 +53,26 @@ references:
     start: 825
     year: 2020
     doi: 10.3389/fnins.2020.00825
+  - type: article
+    authors:
+      - family-names: Himmelberg
+        given-names: "Marc M."
+      - family-names: Kurzawski
+        given-names: "Jan W."
+      - family-names: Benson
+        given-names: "Noah C."
+      - family-names: Pelli
+        given-names: "Denis G."
+      - family-names: Carrasco
+        given-names: Marisa
+      - family-names: Winawer
+        given-names: Jonathan
+    title: "Cross-dataset reproducibility of human retinotopic maps"
+    journal: NeuroImage
+    volume: 244
+    number: 118609
+    year: 2021
+    doi: 10.1016/j.neuroimage.2021.118609
   - type: data
     authors:
       - family-names: Himmelberg
