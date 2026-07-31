@@ -42,9 +42,18 @@ SYMBOL_RE = re.compile(r"`([A-Za-z_][A-Za-z0-9_]*)`")
 NUM_RE = re.compile(r"(?<![\w.])\d+\.\d+(?![\w])")
 IMPORT_RE = re.compile(r"^\s*(?:import|from)\s+([A-Za-z_][A-Za-z0-9_]*)", re.M)
 
-STDLIB = {"os", "re", "sys", "json", "glob", "time", "argparse", "platform",
-          "__future__", "math", "itertools", "collections", "pathlib"}
 LOCAL = {"prf_model", "prf_fast"}
+
+# Standard-library modules must not appear in requirements.txt. Rather than
+# maintaining a hand-written list -- an earlier version of this script wrongly
+# flagged `statistics` as a missing dependency -- ask the interpreter.
+try:                                    # Python 3.10+
+    STDLIB = set(sys.stdlib_module_names) | {"__future__"}
+except AttributeError:                  # older interpreters
+    STDLIB = {"os", "re", "sys", "json", "glob", "time", "argparse", "platform",
+              "__future__", "math", "itertools", "collections", "pathlib",
+              "statistics", "typing", "dataclasses", "functools", "warnings",
+              "subprocess", "shutil", "tempfile", "datetime", "csv", "random"}
 
 EXEMPT_HEADINGS = {"Sourcing convention", "Layout", "Running it", "References",
                    "Inferences and judgements"}
